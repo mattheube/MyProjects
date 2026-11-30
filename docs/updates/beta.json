@@ -1,12 +1,12 @@
 {
-  "packageSha256": "F213E097D0D614583296ABE3627D79E3C36306E8C5D9D6049C329134AEF5EC35",
-  "releaseUrl": "https://github.com/mattheube/MyVoice/releases/tag/v2.9.0-beta.9",
-  "downloadUrl": "https://github.com/mattheube/MyVoice/releases/download/v2.9.0-beta.9/MyVoiceSetup.exe",
-  "minimumVersion": "2.0.0",
   "channel": "beta",
-  "sha256": "33729975875C69D2EC65823209654A2A4A93004B6446FD8DA403F7523E9567D0",
-  "mandatory": false,
-  "packageUrl": "https://github.com/mattheube/MyVoice/releases/download/v2.9.0-beta.9/MyVoice-2.9.0-win-x64.zip",
-  "tag": "v2.9.0-beta.9",
-  "version": "2.9.0"
+  "packageUrl": "https://github.com/mattheube/MyVoice/releases/download/v3.0.0-beta.1/MyVoice-3.0.0-win-x64.zip",
+  "sha256": "4D0F8A8E10CFA85043709CCE9D50879D23082D21666E252BA06193A4E5BE7A97",
+  "tag": "v3.0.0-beta.1",
+  "releaseUrl": "https://github.com/mattheube/MyVoice/releases/tag/v3.0.0-beta.1",
+  "minimumVersion": "2.0.0",
+  "version": "3.0.0",
+  "downloadUrl": "https://github.com/mattheube/MyVoice/releases/download/v3.0.0-beta.1/MyVoiceSetup.exe",
+  "packageSha256": "E3452B2E55A9E6B7970576A49AEA050B8572923AF9AB058947508F47DD35D864",
+  "mandatory": false
 }
