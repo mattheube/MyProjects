@@ -1,0 +1,17 @@
+<svg width="256" height="256" viewBox="-20 -5 260 275" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<ellipse class="shadow" cx="110" cy="246" rx="58" ry="8" fill="#071322" opacity=".55"/>
+<g class="body-bob" stroke="#bed9ec" stroke-width="3" stroke-linejoin="round">
+<g class="leg leg-left"><path d="M94 186 88 209 83 234" fill="none" stroke="#f2f6eb" stroke-width="13" stroke-linecap="round"/><path d="M81 232c-16 0-23 8-20 12h31v-9z" fill="#eef4e7"/></g>
+<g class="leg leg-right"><path d="m126 186 7 24 6 24" fill="none" stroke="#f2f6eb" stroke-width="13" stroke-linecap="round"/><path d="M139 232c16 0 23 8 20 12h-31v-9z" fill="#eef4e7"/></g>
+<g class="arm arm-left"><path d="m76 126-21 25-13 25" fill="none" stroke="#f2f6eb" stroke-width="13" stroke-linecap="round"/><circle cx="53" cy="153" r="7" fill="#d5e6db"/><path d="m43 173-7 12m6-10 3 12m-5-10-12 8" stroke="#f2f6eb" stroke-width="7" stroke-linecap="round"/></g>
+<g class="arm arm-right"><path d="m145 126 21 25 13 25" fill="none" stroke="#f2f6eb" stroke-width="13" stroke-linecap="round"/><circle cx="167" cy="153" r="7" fill="#d5e6db"/><path d="m177 173 7 12m-6-10-3 12m5-10 12 8" stroke="#f2f6eb" stroke-width="7" stroke-linecap="round"/></g>
+<path d="M110 117v66" stroke="#f7f8ee" stroke-width="10" stroke-linecap="round"/>
+<path d="M109 129c-35-23-44 10-10 13m12-13c35-23 44 10 10 13M109 148c-32-14-31 10-10 12m12-12c32-14 31 10 10 12M109 166c-22-9-24 8-9 10m11-10c22-9 24 8 9 10" fill="none" stroke="#eef5e5" stroke-width="8" stroke-linecap="round"/>
+<path d="M88 177q22 15 44 0l6 13-14 13-14-7-14 7-14-13z" fill="#edf4e6"/>
+<g class="head"><path d="M56 59C56 27 79 12 110 12s54 15 54 47v19c0 12-10 18-21 20v16H77V98c-11-2-21-8-21-20z" fill="#f7faee" stroke-width="4"/>
+<path d="M66 51c4-19 18-28 33-29" stroke="white" stroke-width="8" fill="none" stroke-linecap="round"/>
+<g class="eyes"><ellipse cx="86" cy="68" rx="20" ry="23" fill="#18354b" stroke="none"/><ellipse cx="134" cy="68" rx="20" ry="23" fill="#18354b" stroke="none"/><g class="pupils" stroke="none"><ellipse cx="91" cy="70" rx="9" ry="12" fill="#54c4ff"/><ellipse cx="129" cy="70" rx="9" ry="12" fill="#54c4ff"/><circle cx="94" cy="65" r="4" fill="white"/><circle cx="132" cy="65" r="4" fill="white"/></g></g>
+<path d="m110 88-6 10h12z" fill="#7896a8" stroke="none"/>
+<path d="M80 102h60v18H80z" fill="#18354b" stroke="none"/><g class="jaw"><path d="M78 104q32 8 64 0v13q-32 21-64 0z" fill="#edf4e4"/><path d="M91 109v8m13-7v10m13-10v10m13-11v8" stroke="#a9bfba" stroke-width="2"/></g>
+<path d="M76 120q34 20 68 0l-9 19-25-6-25 6z" fill="#40a9ef" stroke="#197cbd"/><circle cx="110" cy="131" r="5" fill="#a3e6ff" stroke="none"/>
+</g></g></svg>
