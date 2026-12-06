@@ -1,0 +1,36 @@
+name: Publish My Projects
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['docs/**', '.github/workflows/pages.yml']
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Restore verified MyAnatomy web release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download myanatomy-web-v0.9.0 --repo mattheube/MyProjects --pattern myanatomy-web-0.9.0.tar --dir "$RUNNER_TEMP"
+          echo '44afde6a526955dcd4a200bc169a3c83b51cb36db50c169ec0bc5bbbfb2ba678  '"$RUNNER_TEMP/myanatomy-web-0.9.0.tar" | sha256sum --check
+          mkdir -p docs/myanatomy/reviser
+          tar -xf "$RUNNER_TEMP/myanatomy-web-0.9.0.tar" -C docs/myanatomy/reviser
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - name: Deploy preserved site and MyAnatomy app
+        id: deployment
+        uses: actions/deploy-pages@v4
