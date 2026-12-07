@@ -39,6 +39,9 @@ jobs:
           if ((Get-FileHash validation/validation-kit.tar -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'eb2ee919186102ecf6e32c36bf221fde2e9041aa938d39c31996ab889cc450cc') { throw 'Unapproved kit' }
           tar -xf validation/validation-kit.tar -C validation
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          gh release download $tag --repo mattheube/MyProjects --pattern automatic-update-ci.cjs --dir validation/tests --clobber
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((Get-FileHash validation/tests/automatic-update-ci.cjs -Algorithm SHA256).Hash.ToLowerInvariant() -ne '830b8f1fa0271f3dc6fb79b55d0d59ca8a2a383ee354f98cdca51ed47dcf4987') { throw 'Unexpected updater test revision' }
           gh release download $tag --repo mattheube/MyProjects --pattern delivery-proof.json --dir validation/validation-ci/new
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           gh release download ('myanatomy-v'+$env:PREVIOUS_VERSION) --repo mattheube/MyProjects --pattern '*x64-setup.exe' --dir validation/validation-ci/previous
@@ -50,6 +53,7 @@ jobs:
           $old = Get-ChildItem validation-ci/previous -Filter '*.exe' | Select-Object -First 1
           $process = Start-Process $old.FullName -ArgumentList @('/S',('/D='+$destination)) -WindowStyle Hidden -Wait -PassThru
           if ($process.ExitCode -ne 0) { throw 'Previous installer failed' }
+          Write-Host ('Previous installer completed: '+$env:PREVIOUS_VERSION)
           $env:MYANATOMY_EXE = Join-Path $destination 'MyAnatomy.exe'
           node tests/automatic-update-ci.cjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
