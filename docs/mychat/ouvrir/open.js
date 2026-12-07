@@ -1,1 +1,1 @@
-location.replace('https://mychat-bgj.pages.dev/#/discover');
+location.replace('https://my-chat-ai.pages.dev/#/discover');

@@ -9,7 +9,7 @@ if(mychatQuery.has('mychat_flow')){
   history.replaceState(null,'',location.pathname);
   try{
     if(!/^[A-Za-z0-9_-]{43}$/.test(state)||!code||code.length>2048)throw Error();
-    if(site!=='http://127.0.0.1:4397'&&site!=='https://mychat-bgj.pages.dev'&&site!==await (await import('../../mychat/ouvrir/site.js')).activeSite())throw Error();
+    if(site!=='http://127.0.0.1:4397'&&!['https://mychat-bgj.pages.dev','https://my-chat-ai.pages.dev'].includes(site)&&site!==await (await import('../../mychat/ouvrir/site.js')).activeSite())throw Error();
     location.replace(site+'/#/discord-return?'+new URLSearchParams({state,code}));
   }catch{document.querySelector('main').textContent='Connexion MyChat expirée. Rouvre MyChat pour réessayer.';}
   await new Promise(()=>{});

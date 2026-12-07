@@ -6,7 +6,7 @@ Les applications de Mattheube.
 - **MyOpti** — réglages Windows, bibliothèque de jeux et entretien du PC.
 - **MyChat** — discussions avec des personnages et des groupes sur Windows, sur le web et sur téléphone.
 
-[**Ouvrir MyChat sur le web**](https://mychat-bgj.pages.dev/) · [Télécharger MyChat pour Windows (.exe)](https://github.com/mattheube/MyProjects/releases/download/mychat-v1.17.2/MyChat-1.17.2-Setup-x64.exe) · [Version Windows 1.17.2](https://github.com/mattheube/MyProjects/releases/tag/mychat-v1.17.2)
+[**Ouvrir MyChat sur le web**](https://my-chat-ai.pages.dev/) · [Télécharger MyChat pour Windows (.exe)](https://github.com/mattheube/MyProjects/releases/download/mychat-v1.17.3/MyChat-1.17.3-Setup-x64.exe) · [Version Windows 1.17.3](https://github.com/mattheube/MyProjects/releases/tag/mychat-v1.17.3)
 
 Sur iPhone, ouvrez le site dans Safari puis choisissez **Partager → Sur l’écran d’accueil**. Le moteur de discussion du site se télécharge sur chaque appareil à la première utilisation et occupe environ 2 Go. La version Windows dispose également des appels locaux et du Studio Images.
 
