@@ -20,7 +20,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       BUILD_RUN: ${{ inputs.build_run }}
       MYANATOMY_NATIVE: '1'
-      PREVIOUS_VERSION: '0.9.3'
+      PREVIOUS_VERSION: '0.9.4'
     steps:
       - uses: actions/setup-node@v4
         with:
@@ -41,14 +41,14 @@ jobs:
           gh release download $tag --repo mattheube/MyProjects --pattern validation-overlay.tar --dir validation
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $overlayHash = (Get-FileHash validation/validation-overlay.tar -Algorithm SHA256).Hash.ToLowerInvariant()
-          if ($overlayHash -ne '6f36d75c09af82308c788d54e90b400e79e5ba8f17d61055176bf9198b118830' -or $overlayHash -ne $inputRecord.overlaySha256) { throw 'Unexpected revision of approved test files' }
+          if ($overlayHash -ne 'a01fab8527dacd4a9bb09dd72360b39918fd41c784db73a3b320339f30034fd9' -or $overlayHash -ne $inputRecord.overlaySha256) { throw 'Unexpected revision of approved test files' }
           tar -xf validation/validation-overlay.tar -C validation
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           gh release download $tag --repo mattheube/MyProjects --pattern '*x64-setup.exe*' --dir validation/validation-ci/new
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $setup = Join-Path validation/validation-ci/new $inputRecord.installer
           if ((Get-FileHash $setup -Algorithm SHA256).Hash.ToLowerInvariant() -ne $inputRecord.installerSha256) { throw 'Installer mismatch' }
-          gh release download myanatomy-v0.9.3 --repo mattheube/MyProjects --pattern '*x64-setup.exe' --dir validation/validation-ci/previous
+          gh release download myanatomy-v0.9.4 --repo mattheube/MyProjects --pattern '*x64-setup.exe' --dir validation/validation-ci/previous
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - run: npm ci --ignore-scripts
       - name: Install only inside ephemeral runner and verify native behavior
@@ -71,6 +71,8 @@ jobs:
           node tests/features-v9.cjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tests/public-v9.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/handoff-v9.cjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           node tools/verify-ci-delivery.cjs
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

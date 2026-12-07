@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        previous: ['0.8.0', '0.9.3']
+        previous: ['0.9.3', '0.9.4']
     runs-on: windows-2022
     timeout-minutes: 25
     defaults:
@@ -39,7 +39,7 @@ jobs:
           if ((Get-FileHash validation/validation-kit.tar -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'eb2ee919186102ecf6e32c36bf221fde2e9041aa938d39c31996ab889cc450cc') { throw 'Unapproved kit' }
           tar -xf validation/validation-kit.tar -C validation
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          if ((Get-FileHash validation/validation-overlay.tar -Algorithm SHA256).Hash.ToLowerInvariant() -ne '6f36d75c09af82308c788d54e90b400e79e5ba8f17d61055176bf9198b118830') { throw 'Unexpected revision of approved test files' }
+          if ((Get-FileHash validation/validation-overlay.tar -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'a01fab8527dacd4a9bb09dd72360b39918fd41c784db73a3b320339f30034fd9') { throw 'Unexpected revision of approved test files' }
           tar -xf validation/validation-overlay.tar -C validation
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           gh release download $tag --repo mattheube/MyProjects --pattern delivery-proof.json --dir validation/validation-ci/new
