@@ -1,0 +1,78 @@
+name: Verify MyAnatomy signed distribution
+on:
+  workflow_dispatch:
+    inputs:
+      build_run:
+        description: Signed private build identifier
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: validation
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BUILD_RUN: ${{ inputs.build_run }}
+      MYANATOMY_NATIVE: '1'
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+      - name: Restore approved inputs from unpublished draft
+        working-directory: ${{ github.workspace }}
+        run: |
+          if ($env:BUILD_RUN -notmatch '^\d+$') { throw 'Invalid build ID' }
+          New-Item -ItemType Directory -Force validation | Out-Null
+          $tag = 'myanatomy-validation-'+$env:BUILD_RUN
+          gh release download $tag --repo mattheube/MyProjects --pattern validation-kit.tar --pattern validation-input.json --dir validation
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $inputRecord = Get-Content validation/validation-input.json | ConvertFrom-Json
+          $kitHash = (Get-FileHash validation/validation-kit.tar -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($kitHash -ne 'eb2ee919186102ecf6e32c36bf221fde2e9041aa938d39c31996ab889cc450cc') { throw 'Unapproved kit' }
+          tar -xf validation/validation-kit.tar -C validation
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          gh release download $tag --repo mattheube/MyProjects --pattern '*x64-setup.exe*' --dir validation/validation-ci/new
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $setup = Join-Path validation/validation-ci/new $inputRecord.installer
+          if ((Get-FileHash $setup -Algorithm SHA256).Hash.ToLowerInvariant() -ne $inputRecord.installerSha256) { throw 'Installer mismatch' }
+          gh release download myanatomy-v0.8.0 --repo mattheube/MyProjects --pattern '*x64-setup.exe' --dir validation/validation-ci/previous
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - run: npm ci --ignore-scripts
+      - name: Install only inside ephemeral runner and verify native behavior
+        run: |
+          $destination = Join-Path $env:RUNNER_TEMP 'MyAnatomy-verification'
+          $old = Get-ChildItem validation-ci/previous -Filter '*.exe' | Select-Object -First 1
+          $new = Get-ChildItem validation-ci/new -Filter '*x64-setup.exe' | Select-Object -First 1
+          $process = Start-Process $old.FullName -ArgumentList @('/S',('/D='+$destination)) -WindowStyle Hidden -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw 'Previous installer failed' }
+          $env:MYANATOMY_EXE = Join-Path $destination 'MyAnatomy.exe'
+          node tests/installer-upgrade-ci.cjs prepare
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $process = Start-Process $new.FullName -ArgumentList @('/S',('/D='+$destination)) -WindowStyle Hidden -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw 'New installer failed' }
+          node tests/installer-upgrade-ci.cjs verify
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force validation-v9 | Out-Null
+          node tests/ui-v9.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/features-v9.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tests/public-v9.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          node tools/verify-ci-delivery.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $proof = Get-Content validation-ci/delivery-proof.json | ConvertFrom-Json
+          $proof | Add-Member validationRepository 'mattheube/MyProjects'
+          $proof | Add-Member validationTag ('myanatomy-validation-'+$env:BUILD_RUN)
+          $proof | ConvertTo-Json -Depth 20 | Set-Content -Encoding utf8NoBOM validation-ci/delivery-proof.json
+      - name: Keep reports in unpublished draft
+        if: always()
+        run: |
+          $files = @(Get-ChildItem validation-ci -Filter '*report.json' -ErrorAction SilentlyContinue) + @(Get-ChildItem validation-ci -Filter delivery-proof.json -ErrorAction SilentlyContinue) + @(Get-ChildItem validation-v9 -File -ErrorAction SilentlyContinue | Where-Object { $_.Extension -in @('.json','.png') })
+          if ($files.Count -gt 0) { gh release upload ('myanatomy-validation-'+$env:BUILD_RUN) @($files.FullName) --repo mattheube/MyProjects --clobber }
