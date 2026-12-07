@@ -4,11 +4,11 @@ Les applications de Mattheube.
 
 - **MyVoice** — studio audio et transformation vocale sur Windows.
 - **MyOpti** — réglages Windows, bibliothèque de jeux et entretien du PC.
-- **MyChat 1.6.1** — personnages, groupes, appels locaux et Studio Images sur Windows.
+- **MyChat** — discussions avec des personnages et des groupes sur Windows, sur le web et sur téléphone.
 
-[**Télécharger MyChat pour Windows (.exe)**](https://github.com/mattheube/MyProjects/releases/download/mychat-v1.6.1/MyChat-1.6.1-Setup-x64.exe) · [Détails de la version](https://github.com/mattheube/MyProjects/releases/tag/mychat-v1.6.1)
+[**Ouvrir MyChat sur le web**](https://mychat-bgj.pages.dev/) · [Télécharger MyChat pour Windows (.exe)](https://github.com/mattheube/MyProjects/releases/download/mychat-v1.17.2/MyChat-1.17.2-Setup-x64.exe) · [Version Windows 1.17.2](https://github.com/mattheube/MyProjects/releases/tag/mychat-v1.17.2)
 
-MyChat se met à jour au démarrage. La version 1.6.1 attend que votre espace soit prêt et propose Réessayer si le démarrage échoue. Les personnages, personas et conversations sont conservés et peuvent suivre votre compte sur vos appareils après acceptation de la notice actualisée. Un compte MyProject est nécessaire ; les moteurs IA fonctionnent sur le PC. Lors de la première installation, environ 14 Go de modèles sont téléchargés séparément. Les tarifs présentés sont indicatifs et aucun paiement n’est activé.
+Sur iPhone, ouvrez le site dans Safari puis choisissez **Partager → Sur l’écran d’accueil**. Le moteur de discussion du site se télécharge sur chaque appareil à la première utilisation et occupe environ 2 Go. La version Windows dispose également des appels locaux et du Studio Images.
 
 [Découvrir les projets](https://mattheube.github.io/MyProjects/) · [Rejoindre Discord](https://discord.gg/SDhAJgvxzq)
 
