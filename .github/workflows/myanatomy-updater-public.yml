@@ -1,0 +1,64 @@
+name: Verify MyAnatomy public updates
+on:
+  workflow_dispatch:
+    inputs:
+      build_run:
+        description: Published and verified signed build identifier
+        required: true
+        type: string
+permissions:
+  contents: write
+jobs:
+  update:
+    strategy:
+      fail-fast: false
+      matrix:
+        previous: ['0.8.0', '0.9.1']
+    runs-on: windows-2022
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: validation
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BUILD_RUN: ${{ inputs.build_run }}
+      PREVIOUS_VERSION: ${{ matrix.previous }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.5'
+      - name: Restore approved tests from unpublished draft
+        working-directory: ${{ github.workspace }}
+        run: |
+          if ($env:BUILD_RUN -notmatch '^\d+$') { throw 'Invalid build ID' }
+          New-Item -ItemType Directory -Force validation | Out-Null
+          $tag = 'myanatomy-validation-'+$env:BUILD_RUN
+          gh release download $tag --repo mattheube/MyProjects --pattern validation-kit.tar --dir validation
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ((Get-FileHash validation/validation-kit.tar -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'eb2ee919186102ecf6e32c36bf221fde2e9041aa938d39c31996ab889cc450cc') { throw 'Unapproved kit' }
+          tar -xf validation/validation-kit.tar -C validation
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          gh release download $tag --repo mattheube/MyProjects --pattern delivery-proof.json --dir validation/validation-ci/new
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          gh release download ('myanatomy-v'+$env:PREVIOUS_VERSION) --repo mattheube/MyProjects --pattern '*x64-setup.exe' --dir validation/validation-ci/previous
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - run: npm ci --ignore-scripts
+      - name: Verify complete update on isolated Windows runner
+        run: |
+          $destination = Join-Path $env:RUNNER_TEMP 'MyAnatomy-public-update'
+          $old = Get-ChildItem validation-ci/previous -Filter '*.exe' | Select-Object -First 1
+          $process = Start-Process $old.FullName -ArgumentList @('/S',('/D='+$destination)) -WindowStyle Hidden -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw 'Previous installer failed' }
+          $env:MYANATOMY_EXE = Join-Path $destination 'MyAnatomy.exe'
+          node tests/automatic-update-ci.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType Directory -Force validation-v9 | Out-Null
+          node tests/handoff-v9.cjs
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Keep update reports in unpublished draft
+        if: always()
+        run: |
+          $files = @(@('validation-ci/automatic-update-proof.json','validation-ci/automatic-update-diagnostic.json','validation-ci/automatic-update.png','validation-v9/handoff-results.json') | Where-Object { Test-Path $_ })
+          $versioned = @($files | ForEach-Object { $renamed = Join-Path (Split-Path $_) ($env:PREVIOUS_VERSION+'-'+(Split-Path $_ -Leaf)); Copy-Item $_ $renamed; $renamed })
+          if ($versioned.Count -gt 0) { gh release upload ('myanatomy-validation-'+$env:BUILD_RUN) @versioned --repo mattheube/MyProjects --clobber }
