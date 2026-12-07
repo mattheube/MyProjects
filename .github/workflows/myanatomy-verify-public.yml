@@ -20,6 +20,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       BUILD_RUN: ${{ inputs.build_run }}
       MYANATOMY_NATIVE: '1'
+      PREVIOUS_VERSION: '0.9.2'
     steps:
       - uses: actions/setup-node@v4
         with:
@@ -37,11 +38,17 @@ jobs:
           if ($kitHash -ne 'eb2ee919186102ecf6e32c36bf221fde2e9041aa938d39c31996ab889cc450cc') { throw 'Unapproved kit' }
           tar -xf validation/validation-kit.tar -C validation
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          gh release download $tag --repo mattheube/MyProjects --pattern validation-overlay.tar --dir validation
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $overlayHash = (Get-FileHash validation/validation-overlay.tar -Algorithm SHA256).Hash.ToLowerInvariant()
+          if ($overlayHash -ne 'e0e9a145b353d382774f0b8056ef1eef86a9bf42b3dcbf838e49abe17f87dc78' -or $overlayHash -ne $inputRecord.overlaySha256) { throw 'Unexpected revision of approved test files' }
+          tar -xf validation/validation-overlay.tar -C validation
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           gh release download $tag --repo mattheube/MyProjects --pattern '*x64-setup.exe*' --dir validation/validation-ci/new
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $setup = Join-Path validation/validation-ci/new $inputRecord.installer
           if ((Get-FileHash $setup -Algorithm SHA256).Hash.ToLowerInvariant() -ne $inputRecord.installerSha256) { throw 'Installer mismatch' }
-          gh release download myanatomy-v0.8.0 --repo mattheube/MyProjects --pattern '*x64-setup.exe' --dir validation/validation-ci/previous
+          gh release download myanatomy-v0.9.2 --repo mattheube/MyProjects --pattern '*x64-setup.exe' --dir validation/validation-ci/previous
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - run: npm ci --ignore-scripts
       - name: Install only inside ephemeral runner and verify native behavior
@@ -70,6 +77,12 @@ jobs:
           $proof = Get-Content validation-ci/delivery-proof.json | ConvertFrom-Json
           $proof | Add-Member validationRepository 'mattheube/MyProjects'
           $proof | Add-Member validationTag ('myanatomy-validation-'+$env:BUILD_RUN)
+          $inputRecord = Get-Content validation-input.json | ConvertFrom-Json
+          if ($inputRecord.buildOrigin -eq 'local') {
+            if ($inputRecord.localBuildProofSha256 -notmatch '^[a-f0-9]{64}$') { throw 'Local build proof missing' }
+            $proof | Add-Member buildOrigin 'local'
+            $proof | Add-Member localBuildProofSha256 $inputRecord.localBuildProofSha256
+          }
           $proof | ConvertTo-Json -Depth 20 | Set-Content -Encoding utf8NoBOM validation-ci/delivery-proof.json
       - name: Keep reports in unpublished draft
         if: always()

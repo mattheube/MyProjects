@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        previous: ['0.8.0', '0.9.1']
+        previous: ['0.8.0', '0.9.2']
     runs-on: windows-2022
     timeout-minutes: 25
     defaults:
@@ -34,14 +34,14 @@ jobs:
           if ($env:BUILD_RUN -notmatch '^\d+$') { throw 'Invalid build ID' }
           New-Item -ItemType Directory -Force validation | Out-Null
           $tag = 'myanatomy-validation-'+$env:BUILD_RUN
-          gh release download $tag --repo mattheube/MyProjects --pattern validation-kit.tar --dir validation
+          gh release download $tag --repo mattheube/MyProjects --pattern validation-kit.tar --pattern validation-overlay.tar --dir validation
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if ((Get-FileHash validation/validation-kit.tar -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'eb2ee919186102ecf6e32c36bf221fde2e9041aa938d39c31996ab889cc450cc') { throw 'Unapproved kit' }
           tar -xf validation/validation-kit.tar -C validation
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          gh release download $tag --repo mattheube/MyProjects --pattern automatic-update-ci.cjs --dir validation/tests --clobber
+          if ((Get-FileHash validation/validation-overlay.tar -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'e0e9a145b353d382774f0b8056ef1eef86a9bf42b3dcbf838e49abe17f87dc78') { throw 'Unexpected revision of approved test files' }
+          tar -xf validation/validation-overlay.tar -C validation
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          if ((Get-FileHash validation/tests/automatic-update-ci.cjs -Algorithm SHA256).Hash.ToLowerInvariant() -ne '830b8f1fa0271f3dc6fb79b55d0d59ca8a2a383ee354f98cdca51ed47dcf4987') { throw 'Unexpected updater test revision' }
           gh release download $tag --repo mattheube/MyProjects --pattern delivery-proof.json --dir validation/validation-ci/new
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           gh release download ('myanatomy-v'+$env:PREVIOUS_VERSION) --repo mattheube/MyProjects --pattern '*x64-setup.exe' --dir validation/validation-ci/previous
