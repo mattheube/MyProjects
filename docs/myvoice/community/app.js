@@ -3,6 +3,17 @@ import {serviceError} from './service-errors.js';
 import {captureRecoveryError} from './account-recovery.js';
 import {setAccountBranding} from './account-branding.js';
 const recoveryFailure=captureRecoveryError(location,history);
+const mychatQuery=new URLSearchParams(location.search);
+if(mychatQuery.has('mychat_flow')){
+  const state=mychatQuery.get('mychat_flow'),code=mychatQuery.get('code'),site=mychatQuery.get('mychat_site');
+  history.replaceState(null,'',location.pathname);
+  try{
+    if(!/^[A-Za-z0-9_-]{43}$/.test(state)||!code||code.length>2048)throw Error();
+    if(site!=='http://127.0.0.1:4397'&&site!==await (await import('../../mychat/ouvrir/site.js')).activeSite())throw Error();
+    location.replace(site+'/#/discord-return?'+new URLSearchParams({state,code}));
+  }catch{document.querySelector('main').textContent='Connexion MyChat expirée. Rouvre MyChat pour réessayer.';}
+  await new Promise(()=>{});
+}
 const authCallback=captureAuthCallback(location,history);
 setAccountBranding(document,location.hash==='#account');
 const root=document.querySelector('main');
