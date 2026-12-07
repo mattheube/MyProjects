@@ -13,3 +13,16 @@ Sur iPhone, ouvrez le site dans Safari puis choisissez **Partager → Sur l’é
 [Découvrir les projets](https://mattheube.github.io/MyProjects/) · [Rejoindre Discord](https://discord.gg/SDhAJgvxzq)
 
 Les notices et licences des composants tiers accompagnent les applications.
+
+## MyVoice
+
+[Découvrir toutes les fonctionnalités](https://mattheube.github.io/MyProjects/myvoice/) · [Parcourir les voix et les sons de Community](https://mattheube.github.io/MyProjects/myvoice/community/#community) · [Conditions et confidentialité](https://mattheube.github.io/MyProjects/myvoice/conditions/)
+
+- Voix classiques, Voice Lab et voix IA locales.
+- Soundboards, playlists, raccourcis et réglages audio par création.
+- Sons de clavier et de souris, routage indépendant vers le casque ou le micro virtuel.
+- Mixeur, réduction du bruit, écoute et commandes de lecture.
+- Création, publication, profils et communauté avec le compte My Projects.
+- Mises à jour intégrées et conservation des bibliothèques et réglages.
+
+Les fonctions audio locales sont utilisables sans compte. Les modèles IA se téléchargent séparément. Premium est présenté dans l’application ; les ventes réelles ne sont pas encore ouvertes.
