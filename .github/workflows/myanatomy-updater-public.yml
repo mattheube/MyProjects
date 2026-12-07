@@ -34,13 +34,13 @@ jobs:
           if ($env:BUILD_RUN -notmatch '^\d+$') { throw 'Invalid build ID' }
           New-Item -ItemType Directory -Force validation | Out-Null
           $tag = 'myanatomy-validation-'+$env:BUILD_RUN
-          gh release download $tag --repo mattheube/MyProjects --pattern validation-kit.tar --pattern validation-overlay.tar --dir validation
+          gh release download $tag --repo mattheube/MyProjects --pattern validation-kit.tar --pattern validation-overlay-r2.tar --dir validation
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if ((Get-FileHash validation/validation-kit.tar -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'eb2ee919186102ecf6e32c36bf221fde2e9041aa938d39c31996ab889cc450cc') { throw 'Unapproved kit' }
           tar -xf validation/validation-kit.tar -C validation
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          if ((Get-FileHash validation/validation-overlay.tar -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'e0e9a145b353d382774f0b8056ef1eef86a9bf42b3dcbf838e49abe17f87dc78') { throw 'Unexpected revision of approved test files' }
-          tar -xf validation/validation-overlay.tar -C validation
+          if ((Get-FileHash validation/validation-overlay-r2.tar -Algorithm SHA256).Hash.ToLowerInvariant() -ne '63167cd5b486eb85b9a54c90f82d074d4b584d35f6bcc1739f59e8441539f19a') { throw 'Unexpected revision of approved test files' }
+          tar -xf validation/validation-overlay-r2.tar -C validation
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           gh release download $tag --repo mattheube/MyProjects --pattern delivery-proof.json --dir validation/validation-ci/new
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
