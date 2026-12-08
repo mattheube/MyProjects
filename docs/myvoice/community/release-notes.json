@@ -1,0 +1,30 @@
+[
+  {
+    "version": "3.0.6",
+    "date": "2026-12-08",
+    "beta": "3.0.6-beta.1",
+    "title": "Des mises à jour qui vont jusqu’au bout",
+    "changes": [
+      "Correction d’un conflit de lecture du signal de démarrage : une mise à jour téléchargée pouvait être annulée juste avant l’installation.",
+      "Une installation annulée libère immédiatement son verrou. Les boutons de mise à jour partagent un même état pour éviter les tentatives concurrentes.",
+      "Les notes de version s’ouvrent directement sur ce site, avec un historique consultable sans passer par GitHub.",
+      "Premium est accessible sous Studio : 3,99 € par mois, 29,99 € par an ou 79,99 € à vie. Les ventes réelles ne sont pas encore ouvertes ; les essais de paiement sont réservés aux administrateurs.",
+      "La langue choisie reste enregistrée après un changement de voix. Les voix intégrées, les réglages et Premium disposent de traductions dans les 13 langues de l’application, sans renommer vos créations.",
+      "La page Premium propose un nouveau comparatif de 17 fonctionnalités. Les administrateurs peuvent ouvrir les réglages de formule de leur propre compte.",
+      "Vos sons, voix, images et réglages sont conservés. Une ancienne version affectée par le conflit de lecture peut nécessiter une nouvelle tentative d’installation."
+    ]
+  },
+  {
+    "version": "3.0.5",
+    "date": "2026-12-07",
+    "beta": "3.0.5-beta.1",
+    "title": "Microphone, mémoire et retour de Premium",
+    "changes": [
+      "Le mixage du microphone évite les allocations répétées et n’attend plus les verrous des sons de clavier ou de souris. La capture dispose d’une réserve supplémentaire lors des retards de Windows.",
+      "Si la mémoire manque, MyVoice libère le cache des sons préchargés et le moteur IA préchargé inutilisé, sans couper les lectures ni une voix IA active.",
+      "La rubrique Premium revient dans l’interface avec les offres mensuelle, annuelle et à vie. Les ventes réelles restent fermées.",
+      "Le site présente les fonctionnalités, les conditions d’utilisation et un catalogue public des voix et des sons avec recherche et pré-écoute.",
+      "Les bibliothèques, les images et les réglages existants sont conservés."
+    ]
+  }
+]

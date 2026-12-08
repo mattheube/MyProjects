@@ -1,12 +1,12 @@
 {
-  "packageUrl": "https://github.com/mattheube/MyVoice/releases/download/v3.0.5-beta.1/MyVoice-3.0.5-win-x64.zip",
+  "packageSha256": "185B84BF6FAB732B251FA1F14CD3816AA403129D5792C1F9D2A539D58302BFF7",
   "mandatory": false,
-  "minimumVersion": "2.0.0",
+  "packageUrl": "https://github.com/mattheube/MyVoice/releases/download/v3.0.6-beta.1/MyVoice-3.0.6-win-x64.zip",
+  "sha256": "8F6B9C033265967546F61139E78B9FADF0E0A4EE09019C65B8E99040C6B369EA",
+  "tag": "v3.0.6-beta.1",
+  "version": "3.0.6",
   "channel": "beta",
-  "downloadUrl": "https://github.com/mattheube/MyVoice/releases/download/v3.0.5-beta.1/MyVoiceSetup.exe",
-  "packageSha256": "D931FF4D0787AECE4EFA787AA7DB1EA53A7DD2178CB8AF040C13C0ACE66D08C7",
-  "tag": "v3.0.5-beta.1",
-  "sha256": "D124A3CAA96E33CE6AED4D38E5DEC516E411B9C85DA96C496C5538B4018EAFA6",
-  "releaseUrl": "https://github.com/mattheube/MyVoice/releases/tag/v3.0.5-beta.1",
-  "version": "3.0.5"
+  "minimumVersion": "2.0.0",
+  "downloadUrl": "https://github.com/mattheube/MyVoice/releases/download/v3.0.6-beta.1/MyVoiceSetup.exe",
+  "releaseUrl": "https://github.com/mattheube/MyVoice/releases/tag/v3.0.6-beta.1"
 }
