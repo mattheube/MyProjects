@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        previous: ['0.9.5']
+        previous: ['0.9.6']
     runs-on: windows-2022
     timeout-minutes: 25
     defaults:
