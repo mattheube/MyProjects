@@ -22,7 +22,7 @@ const root=document.querySelector('main');
 const repo='https://github.com/mattheube/MyProjects';
 let download=repo+'/releases/download/v3.0.4/MyVoiceSetup.exe';
 try{const stable=await(await fetch('updates/stable.json',{cache:'no-cache',signal:AbortSignal.timeout(4000)})).json();if(/^v\d+\.\d+\.\d+$/.test(stable.tag)&&stable.channel==='stable')download=repo+'/releases/download/'+stable.tag+'/MyVoiceSetup.exe';}catch{}
-let betaTag='v3.0.6-beta.1';
+let betaTag='v3.0.7-beta.1';
 try{const beta=await (await fetch('updates/beta.json',{cache:'no-cache',signal:AbortSignal.timeout(4000)})).json();if(/^v\d+\.\d+\.\d+-beta\.[1-9]\d*$/.test(beta.tag)&&beta.channel==='beta')betaTag=beta.tag;}catch{}
 const betaVersion=betaTag.slice(1).split('-')[0];
 let config={},session=readSession(sessionStorage),recovery=false;

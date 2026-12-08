@@ -1,5 +1,19 @@
 [
   {
+    "version": "3.0.7",
+    "date": "2026-12-08",
+    "beta": "3.0.7-beta.1",
+    "title": "Premium disponible et menus enrichis",
+    "changes": [
+      "Les achats Premium sont ouverts : 3,99 € par mois, 29,99 € par an ou 79,99 € à vie. Le paiement Stripe est lié au compte MyVoice connecté.",
+      "Votre formule s’actualise automatiquement après confirmation du paiement par le serveur. Ouvrir ou annuler une page de paiement ne donne aucun droit Premium.",
+      "L’abonnement se gère depuis Premium. Les vérifications de paiement ne bloquent plus la file de commandes de l’interface.",
+      "Le menu de l’application présente des boutons complets et lisibles. À propos affiche une présentation de MyVoice, les dernières nouveautés et les liens utiles.",
+      "Le comparatif Gratuit / Premium détaille désormais 24 fonctionnalités. L’ancien panneau de paiement de test est retiré.",
+      "Les nouveaux textes de l’application sont traduits dans les 13 langues. Vos créations et vos réglages sont conservés."
+    ]
+  },
+  {
     "version": "3.0.6",
     "date": "2026-12-08",
     "beta": "3.0.6-beta.1",
