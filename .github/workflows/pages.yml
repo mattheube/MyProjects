@@ -25,10 +25,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download myanatomy-web-v0.9.5-r2 --repo mattheube/MyProjects --pattern myanatomy-web-0.9.5-r2.tar --dir "$RUNNER_TEMP"
-          echo '3d7530527e46a2150932b2f8741248663b2eb87f88c6a1f8c97103481f19fbdb  '"$RUNNER_TEMP/myanatomy-web-0.9.5-r2.tar" | sha256sum --check
+          gh release download myanatomy-web-v0.9.6 --repo mattheube/MyProjects --pattern myanatomy-web-0.9.6.tar --dir "$RUNNER_TEMP"
+          echo '3cc96cff010f080500d807b74778bf9c26f91e0290d61d8db8cbd0293029cc15  '"$RUNNER_TEMP/myanatomy-web-0.9.6.tar" | sha256sum --check
           mkdir -p docs/myanatomy/reviser
-          tar -xf "$RUNNER_TEMP/myanatomy-web-0.9.5-r2.tar" -C docs/myanatomy/reviser
+          tar -xf "$RUNNER_TEMP/myanatomy-web-0.9.6.tar" -C docs/myanatomy/reviser
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
