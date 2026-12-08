@@ -20,7 +20,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       BUILD_RUN: ${{ inputs.build_run }}
       MYANATOMY_NATIVE: '1'
-      PREVIOUS_VERSION: '0.9.4'
+      PREVIOUS_VERSION: '0.9.5'
     steps:
       - uses: actions/setup-node@v4
         with:
@@ -48,7 +48,7 @@ jobs:
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $setup = Join-Path validation/validation-ci/new $inputRecord.installer
           if ((Get-FileHash $setup -Algorithm SHA256).Hash.ToLowerInvariant() -ne $inputRecord.installerSha256) { throw 'Installer mismatch' }
-          gh release download myanatomy-v0.9.4 --repo mattheube/MyProjects --pattern '*x64-setup.exe' --dir validation/validation-ci/previous
+          gh release download myanatomy-v0.9.5 --repo mattheube/MyProjects --pattern '*x64-setup.exe' --dir validation/validation-ci/previous
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - run: npm ci --ignore-scripts
       - name: Install only inside ephemeral runner and verify native behavior
