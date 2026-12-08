@@ -1,5 +1,20 @@
 [
   {
+    "version": "3.0.8",
+    "date": "2026-12-08",
+    "beta": "3.0.8-beta.1",
+    "title": "Raccourcis, publication et mises à jour plus fluides",
+    "changes": [
+      "Le clic droit sur un son ou une voix ouvre un menu compact près du curseur : like, playlists, raccourci et réglages. Il reste dans la fenêtre et fonctionne aussi au clavier.",
+      "Les raccourcis des sons et des voix se retrouvent dans Réglages, avec les filtres Tous et Attribués. Un raccourci permet également d’activer ou de désactiver les sons de souris.",
+      "Studio propose un bouton Publier sous chaque création personnelle. Le titre, la cover et les informations du son sont repris dans le formulaire existant.",
+      "La rubrique active est clairement indiquée dans la barre latérale, y compris dans les éditeurs et le formulaire de publication.",
+      "Avant une connexion ou une inscription, deux cases distinctes confirment l’acceptation des conditions et la lecture de la politique de confidentialité. Les documents restent accessibles ; la récupération du compte et le mode invité restent disponibles.",
+      "Le nouveau programme de mise à jour évite la copie intermédiaire des fichiers remplacés et limite les rafraîchissements de progression. Sa fenêtre reste visible jusqu’au démarrage confirmé de MyVoice.",
+      "Les améliorations de l’installateur seront utilisées après installation de cette version. Le temps nécessaire dépend aussi de Windows et de la sauvegarde de la bibliothèque. Vos sons, voix, images et réglages sont conservés."
+    ]
+  },
+  {
     "version": "3.0.7",
     "date": "2026-12-08",
     "beta": "3.0.7-beta.1",
