@@ -41,7 +41,7 @@ jobs:
           gh release download $tag --repo mattheube/MyProjects --pattern validation-overlay.tar --dir validation
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           $overlayHash = (Get-FileHash validation/validation-overlay.tar -Algorithm SHA256).Hash.ToLowerInvariant()
-          if ($overlayHash -ne 'd5b522ebcab9cee0eeb2e39533f9b8a04e9c3d0fe1ef672bc7f2b0f9b7c9a378' -or $overlayHash -ne $inputRecord.overlaySha256) { throw 'Unexpected revision of approved test files' }
+          if ($overlayHash -ne '888da090e306e8dfe05d5bfa248e14f0f1f733d845b85c3d48992255e0765ff9' -or $overlayHash -ne $inputRecord.overlaySha256) { throw 'Unexpected revision of approved test files' }
           tar -xf validation/validation-overlay.tar -C validation
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           gh release download $tag --repo mattheube/MyProjects --pattern '*x64-setup.exe*' --dir validation/validation-ci/new

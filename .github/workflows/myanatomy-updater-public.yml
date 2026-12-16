@@ -39,7 +39,7 @@ jobs:
           if ((Get-FileHash validation/validation-kit.tar -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'eb2ee919186102ecf6e32c36bf221fde2e9041aa938d39c31996ab889cc450cc') { throw 'Unapproved kit' }
           tar -xf validation/validation-kit.tar -C validation
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-          if ((Get-FileHash validation/validation-overlay.tar -Algorithm SHA256).Hash.ToLowerInvariant() -ne 'd5b522ebcab9cee0eeb2e39533f9b8a04e9c3d0fe1ef672bc7f2b0f9b7c9a378') { throw 'Unexpected revision of approved test files' }
+          if ((Get-FileHash validation/validation-overlay.tar -Algorithm SHA256).Hash.ToLowerInvariant() -ne '888da090e306e8dfe05d5bfa248e14f0f1f733d845b85c3d48992255e0765ff9') { throw 'Unexpected revision of approved test files' }
           tar -xf validation/validation-overlay.tar -C validation
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           gh release download $tag --repo mattheube/MyProjects --pattern delivery-proof.json --dir validation/validation-ci/new
